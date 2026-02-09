@@ -1,0 +1,408 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(100vh) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(180deg); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.question-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    padding: 50px 60px;
+    box-shadow: 0 20px 60px rgba(255, 105, 135, 0.3);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    animation: slideIn 0.8s ease-out;
+    display: none;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.heart-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.question {
+    font-size: 28px;
+    color: #e91e63;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.buttons.landscape {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap;
+}
+
+.btn {
+    padding: 18px 50px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #e91e63, #ff5722);
+    color: white;
+    box-shadow: 0 10px 30px rgba(233, 30, 99, 0.4);
+}
+
+.btn-yes:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(233, 30, 99, 0.5);
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #9e9e9e, #607d8b);
+    color: white;
+    box-shadow: 0 10px 30px rgba(158, 158, 158, 0.4);
+}
+
+.btn-no:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(158, 158, 158, 0.5);
+}
+
+/* Yes Response */
+.yes-response {
+    display: none;
+    padding: 25px 50px;
+    max-width: 600px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(255, 105, 135, 0.3);
+    animation: celebrate 0.8s ease-out;
+}
+
+@keyframes celebrate {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.yes-response .content-left,
+.yes-response .content-right {
+    flex: 1;
+}
+
+.yes-response .bear-gif {
+    margin-bottom: 0;
+}
+
+.celebration {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.yes-text {
+    font-size: 32px;
+    color: #e91e63;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* No Response */
+.no-response {
+    display: none;
+    padding: 40px 50px;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(255, 105, 135, 0.3);
+    animation: fadeIn 0.5s ease-out;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.bear-gif {
+    margin-bottom: 20px;
+}
+
+.bear-gif iframe {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16/9;
+}
+
+.no-text {
+    font-size: 28px;
+    color: #9e9e9e;
+    margin-bottom: 15px;
+}
+
+.no-message {
+    font-size: 16px;
+    color: #888;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+/* No Response 4 - Smaller landscape */
+.no-response-4 {
+    display: none;
+    padding: 20px 40px;
+    max-width: 580px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(255, 105, 135, 0.3);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.no-response-4 .content-left,
+.no-response-4 .content-right {
+    flex: 1;
+}
+
+.no-response-4 .bear-gif {
+    margin-bottom: 0;
+    max-width: 150px;
+}
+
+.no-response-4 .bear-gif iframe {
+    aspect-ratio: 1;
+}
+
+.btn-final-no {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    box-shadow: 0 10px 30px rgba(231, 76, 60, 0.4);
+}
+
+.btn-final-no:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(231, 76, 60, 0.5);
+}
+
+/* Final No Response */
+.final-no-response {
+    display: none;
+    padding: 25px 50px;
+    max-width: 600px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(255, 105, 135, 0.3);
+    animation: fadeInSlow 1s ease-out;
+}
+
+@keyframes fadeInSlow {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.final-no-response .content-left,
+.final-no-response .content-right {
+    flex: 1;
+}
+
+.final-no-response .bear-gif {
+    margin-bottom: 0;
+}
+
+.final-no-response .bear-gif .tenor-gif-embed {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.btn-runaway {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    box-shadow: 0 10px 30px rgba(231, 76, 60, 0.4);
+    position: relative;
+    transition: transform 0.05s ease;
+}
+
+.decorative-hearts {
+    margin-top: 30px;
+    font-size: 30px;
+}
+
+/* Floating hearts */
+.floating-hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 24px;
+    animation: rise 4s ease-in forwards;
+    opacity: 0;
+}
+
+@keyframes rise {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(-100vh) rotate(360deg); }
+}
+
+/* Countdown */
+.countdown {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 105, 135, 0.2);
+}
+
+.countdown-title {
+    font-size: 12px;
+    color: #e91e63;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.countdown-date {
+    font-size: 18px;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .question-card {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+    
+    .yes-response,
+    .no-response-4,
+    .final-no-response {
+        flex-direction: column;
+        padding: 25px 20px;
+    }
+    
+    .yes-response .content-left,
+    .yes-response .content-right,
+    .no-response-4 .content-left,
+    .no-response-4 .content-right,
+    .final-no-response .content-left,
+    .final-no-response .content-right {
+        flex: none;
+        width: 100%;
+    }
+    
+    .bear-gif {
+        max-width: 100%;
+        margin-bottom: 15px;
+    }
+    
+    .yes-response .bear-gif {
+        margin-bottom: 15px;
+    }
+    
+    .bear-gif iframe {
+        aspect-ratio: 16/9;
+    }
+    
+    .no-response-4 .bear-gif,
+    .final-no-response .bear-gif {
+        max-width: 150px;
+    }
+    
+    .no-response-4 .bear-gif .tenor-gif-embed,
+    .final-no-response .bear-gif .tenor-gif-embed {
+        max-width: 250px;
+    }
+    
+    .buttons {
+        gap: 15px;
+    }
+    
+    .btn {
+        padding: 15px 35px;
+        font-size: 18px;
+    }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day ❤️</title>
+    <link rel="stylesheet" href="valentine.css">
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="container">
+        <!-- Question Card -->
+        <div class="question-card" id="questionCard">
+            <div class="heart-icon">💕</div>
+            <div class="question">Will you be my Valentine?</div>
+            <div class="subtitle">Every love story is beautiful, but you're the most beautiful part of the love story💫</div>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="chooseYes()">Yes 💖</button>
+                <button class="btn btn-no" onclick="chooseNo()">No 😢</button>
+            </div>
+        </div>
+
+        <!-- Yes Response -->
+        <div class="yes-response" id="yesResponse">
+            <div class="content-left">
+                <div class="bear-gif">
+                    <div class="tenor-gif-embed" data-postid="13418501" data-share-method="host" data-aspect-ratio="1.77" data-width="100%"><a href="https://tenor.com/view/milk-mocha-milk-and-mocha-bears-hearts-love-gif-13418501">Milk Mocha GIF</a>from <a href="https://tenor.com/search/milk-gifs">Milk GIFs</a></div>
+                    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+                </div>
+            </div>
+            <div class="content-right">
+                <div class="celebration">🎉💕🎉</div>
+                <div class="yes-text">YEHEY! NAG YES KA RIN!</div>
+                <div class="decorative-hearts">💕 💖 💕 💖 💕</div>
+            </div>
+        </div>
+
+        <!-- No Response 1 -->
+        <div class="no-response" id="noResponse">
+            <div class="bear-gif">
+                <div class="tenor-gif-embed" data-postid="26252857" data-share-method="host" data-aspect-ratio="1.77" data-width="100%"><a href="https://tenor.com/view/sick-feeling-gif-26252857">Sick Feeling GIF</a>from <a href="https://tenor.com/search/sick-gifs">Sick GIFs</a></div>
+                <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+            <div class="no-text">Sigurado ka? 😔</div>
+            <div class="no-message">
+                Pwede mo ba mag isipan muna<br><br>
+            </div>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="chooseYes()">Yes 💖</button>
+                <button class="btn btn-no" onclick="chooseNo2()">No 😢</button>
+            </div>
+        </div>
+
+        <!-- No Response 2 -->
+        <div class="no-response" id="noResponse2">
+            <div class="bear-gif">
+                <div class="tenor-gif-embed" data-postid="13418496" data-share-method="host" data-aspect-ratio="1.5" data-width="100%"><a href="https://tenor.com/view/milk-mocha-milk-and-mocha-bears-cute-sad-gif-13418496">Milk Mocha GIF</a>from <a href="https://tenor.com/search/milk-gifs">Milk GIFs</a></div>
+                <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+            <div class="no-text">Bakit ka naman nagno-no ayaw mo ba saken?😔</div>
+            <div class="no-message">
+            </div>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="chooseYes()">Yes 💖</button>
+                <button class="btn btn-no" onclick="chooseNo3()">No 😢</button>
+            </div>
+        </div>
+
+        <!-- No Response 3 -->
+        <div class="no-response" id="noResponse3">
+            <div class="bear-gif">
+                <div class="tenor-gif-embed" data-postid="21615360" data-share-method="host" data-aspect-ratio="1.18959" data-width="100%"><a href="https://tenor.com/view/tkthao219-bubududu-panda-gif-21615360">Tkthao219 Bububudu Sticker</a>from <a href="https://tenor.com/search/tkthao219-stickers">Tkthao219 Stickers</a></div>
+                <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+            <div class="no-text">Please magyes kana🥺</div>
+            <div class="no-message">
+            </div>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="chooseYes()">Yes 💖</button>
+                <button class="btn btn-no" onclick="chooseNo4()">No 😢</button>
+            </div>
+        </div>
+
+        <!-- No Response 4 - Final -->
+        <div class="no-response-4" id="noResponse4">
+            <div class="content-left">
+                <div class="bear-gif">
+                    <div class="tenor-gif-embed" data-postid="14214959161183864003" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/madebychie-mocha-and-milk-gif-14214959161183864003">Madebychie Mocha And Milk Sticker</a>from <a href="https://tenor.com/search/madebychie-stickers">Madebychie Stickers</a></div>
+                    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+                </div>
+            </div>
+            <div class="content-right">
+                <div class="no-text">Magyes kana. nandyan lang yung yes oh icliclick mo nalang eh 🥺</div>
+                <div class="no-message">
+                </div>
+                <div class="buttons landscape">
+                    <button class="btn btn-yes" onclick="chooseYes()">Yes 💖</button>
+                    <button class="btn btn-final-no" onclick="finalNo()">No 💔</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final No Response -->
+        <div class="final-no-response" id="finalNoResponse">
+            <div class="content-left">
+                <div class="bear-gif">
+                    <div class="tenor-gif-embed" data-postid="25228215" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/khersi-gif-25228215">Khersi Sticker</a>from <a href="https://tenor.com/search/khersi-stickers">Khersi Stickers</a></div>
+                    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+                </div>
+            </div>
+            <div class="content-right">
+                <div class="no-text">Magyeyes kalang di mo pa magawa. mag yes kana please!!! 😭😭😭</div>
+                <div class="no-message">
+                </div>
+                <div class="buttons landscape">
+                    <button class="btn btn-yes" onclick="chooseYes()">Yes 💖</button>
+                    <button class="btn btn-runaway" id="runawayBtn">No 💔</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="valentine.js"></script>
+</body>
+</html>
